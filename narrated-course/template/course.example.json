@@ -1,0 +1,39 @@
+{
+  "id": "git-basics",
+  "title": "Git Basics",
+  "mark": "GIT",
+  "headline": "Stop fearing Git in one afternoon",
+  "tagline": "Learn what a commit really is, how branches move, and how to undo almost anything.",
+  "eyebrow": "A guided course · 1 lesson · about 20 minutes",
+  "voice": "af_heart",
+  "speed": 0.94,
+  "pronounce": [["\\bGit\\b", "git"], ["\\bHEAD\\b", "head"], ["\\bSHA\\b", "shah"]],
+  "capstone": {"title": "What you'll be able to do", "summary": "Read a project's history, branch safely, and recover from mistakes without copying folders around."},
+  "requirements": [["You'll need", ["A terminal", "Git installed"]], ["Optional", ["A GitHub account"]]],
+  "units": [{"name": "Foundations", "blurb": "What Git stores, and why commits are snapshots, not diffs."}],
+  "welcome": {"segments": [
+    {"title": "Welcome", "lines": ["Snapshots, not diffs", "Branches are just labels", "Almost everything is undoable"], "text": "Hi, and welcome. In this short course we'll take the mystery out of Git. By the end you'll know what a commit really is, and you'll stop being afraid of breaking things."},
+    {"title": "How it works", "lines": ["Recap → Listen", "Try → Do", "Check → Wrap up"], "text": "Each lesson follows the same rhythm. A quick recap, a narrated walkthrough, a worked example, a hands-on activity, a short check, and a wrap-up. Ready? Let's start."}
+  ]},
+  "finale": {
+    "segments": [{"title": "You made it", "lines": ["commit = snapshot", "branch = label", "reflog = safety net"], "text": "That's it. You now know what Git actually stores, so commands stop feeling like magic spells. Thanks for learning with me."}],
+    "nextSteps": ["Try git log --graph --oneline on a real project", "Practice an interactive rebase on a throwaway branch"]
+  },
+  "lessons": [{
+    "id": "commits", "unit": "Foundations", "title": "What a commit really is", "short": "Snapshots and parents", "minutes": 20,
+    "recap": "This is where everything starts: what Git actually saves when you commit.",
+    "objectives": ["Explain a commit as a snapshot plus a parent", "Read git log output", "Say what HEAD points to"],
+    "opening": "Welcome to lesson one. Before any commands, let's get a clear picture of what Git stores. By the end, you'll be able to explain a commit to a friend in one sentence.",
+    "scenes": [
+      {"title": "A photo of your project", "note": "Each commit captures every file.", "lines": ["commit = full snapshot", "plus author and message", "plus a parent pointer"], "text": "Think of a commit as a photo of your whole project at one moment. Not just the changes. Every file, as it was. Git is clever about storing it efficiently, but conceptually, it's a full snapshot."},
+      {"title": "Parents make history", "note": "Each commit points back to the one before.", "lines": ["C3 → C2 → C1", "history = following parents", "HEAD = where you are now"], "text": "Each commit remembers its parent, the commit that came before it. Follow those parent links backwards and you get your history. And HEAD? It's simply a pointer to where you are right now."}
+    ],
+    "glossary": [["Commit", "A saved snapshot of the project with a parent link."], ["HEAD", "A pointer to the commit you're on."]],
+    "example": {"question": "You commit twice after C1. What is C3's parent?", "steps": [["First commit", "C1", "The starting snapshot."], ["Second commit", "C2 → C1", "C2 points back to C1."], ["Third commit", "C3 → C2 → C1", "C3's parent is C2."]]},
+    "lab": {"kind": "answer", "title": "Name the parent", "prompt": "History is C1 → C2 → C3 → C4. What is C4's parent?", "question": "C4's parent is…", "accept": ["^c3$"], "hint": "Parents point backwards one step.", "explain": "Each commit points one step back."},
+    "quiz": [["What does a commit store?", ["Only the changed lines", "A full snapshot plus a parent link", "Just a message"], 1, "Conceptually every commit is a full snapshot with a link to its parent."]],
+    "takeaways": ["A commit is a snapshot plus a parent link.", "History is just following parents backwards.", "HEAD points to where you are."],
+    "outro": "Nice work. A commit is a snapshot with a parent, and HEAD marks where you are. That's the foundation for everything else in Git.",
+    "next": "See your course summary."
+  }]
+}
